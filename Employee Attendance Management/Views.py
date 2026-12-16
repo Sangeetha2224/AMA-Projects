@@ -51,10 +51,10 @@ def upload_files(request):
 
             # Connect to MySQL Database
             connection = mysql.connector.connect(
-                host="localhost",
-                user="root",
-                password="Abc@123",
-                database="attedance"
+                host=os.getenv("DB_HOST", "localhost"),
+                user=os.getenv("DB_USER", "root"),
+                password=os.environ["DB_PASSWORD"],
+                database=os.getenv("DB_NAME", "attedance")
             )
             cursor = connection.cursor()
             cursor.execute("SELECT DATABASE();")
