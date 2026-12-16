@@ -83,7 +83,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.mysql',  # Specify MySQL engine
         'NAME': 'atten',          # Database name
         'USER': 'root',             # MySQL user
-        'PASSWORD': 'Lenovo1234',     # MySQL password
+        'PASSWORD': os.environ.get("DB_PASSWORD", ""),
         'HOST': '127.0.0.1',                   # MySQL host
         'PORT': '3306',                        # MySQL port
     }
